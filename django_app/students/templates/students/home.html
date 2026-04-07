@@ -1,0 +1,240 @@
+<!--
+==============================================
+Home Page Template (Login Required)
+==============================================
+Dashboard showing system statistics and
+quick navigation links.
+==============================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - TrackMyClass</title>
+    <style>
+        /* ---- Reset & Base ---- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        /* ---- Navbar ---- */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar h1 {
+            color: white;
+            font-size: 22px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .navbar-links span {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .navbar-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+        }
+
+        /* ---- Main Content ---- */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* ---- Stats Grid ---- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-card .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* ---- Quick Links ---- */
+        .quick-links {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .quick-links h2 {
+            color: #333;
+            margin-bottom: 16px;
+            font-size: 20px;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .link-card {
+            display: block;
+            padding: 16px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .link-card:hover {
+            border-color: #667eea;
+            background: #eef0ff;
+        }
+
+        /* ---- Messages ---- */
+        .messages {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .messages li {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .messages .success { background: #d4edda; color: #155724; }
+        .messages .info    { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h1>🎓 TrackMyClass</h1>
+        <div class="navbar-links">
+            <span>Hello, {{ user.username }}!</span>
+            <a href="/admin/" target="_blank">Admin Panel</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Flash Messages -->
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <!-- Welcome Message -->
+        <h2 class="welcome">📊 Dashboard</h2>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">👨‍🎓</div>
+                <div class="number">{{ total_students }}</div>
+                <div class="label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📚</div>
+                <div class="number">{{ total_courses }}</div>
+                <div class="label">Total Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📝</div>
+                <div class="number">{{ total_marks }}</div>
+                <div class="label">Marks Records</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📅</div>
+                <div class="number">{{ total_attendance }}</div>
+                <div class="label">Attendance Records</div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+            <h2>⚡ Quick Links</h2>
+            <div class="links-grid">
+                <a href="/admin/students/student/" class="link-card" target="_blank">
+                    Manage Students
+                </a>
+                <a href="/admin/students/course/" class="link-card" target="_blank">
+                    Manage Courses
+                </a>
+                <a href="/admin/students/marks/" class="link-card" target="_blank">
+                    Manage Marks
+                </a>
+                <a href="/admin/students/attendance/" class="link-card" target="_blank">
+                    Manage Attendance
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

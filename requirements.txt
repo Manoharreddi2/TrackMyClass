@@ -1,0 +1,21 @@
+# ==============================================
+# Student Management System - Dependencies
+# ==============================================
+
+# Django (Authentication & Admin Panel)
+Django>=5.0,<6.0
+mysqlclient>=2.2.0
+
+# FastAPI (REST API Service)
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# Database (FastAPI side - SQLAlchemy + PyMySQL)
+sqlalchemy>=2.0.0
+pymysql>=1.1.0
+
+# Pydantic (Data Validation)
+pydantic>=2.0.0
+
+# Environment Variables
+python-dotenv>=1.0.0
