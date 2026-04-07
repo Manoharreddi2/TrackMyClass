@@ -217,14 +217,3 @@ curl "http://localhost:8001/api/v1/students/1/marks"
 
 ---
 
-## 📄 API Documentation
-
-Once FastAPI is running, visit:
-- **Swagger UI**: http://localhost:8001/docs
-- **ReDoc**: http://localhost:8001/redoc
-
----
-
-## 📜 License
-
-This project is for educational purposes.
